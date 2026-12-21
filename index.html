@@ -3,13 +3,693 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tacos Don Pepe | Guadalajara</title>
-  <meta name="description" content="Los mejores tacos de Guadalajara. Pedidos por WhatsApp.">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Infranex | Networks · Infrastructure · Security — Conectando tu mundo</title>
+  <meta name="description" content="Infranex: redes, infraestructura, ciberseguridad, soporte, mantenimiento y sitios web para pequeñas y medianas empresas. Conectando tu mundo.">
+
+  <!-- Vista previa al compartir en WhatsApp / Facebook (cambia la URL cuando tengas dominio) -->
+  <meta property="og:title" content="Infranex | Conectando tu mundo">
+  <meta property="og:description" content="Redes, infraestructura, ciberseguridad y sitios web para tu empresa. Diagnóstico gratuito.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://infranex.com.mx">
+  <meta property="og:image" content="https://infranex.com.mx/img/portada.jpg">
+  <meta name="theme-color" content="#0b1a36">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1a36'/%3E%3Cpath d='M16 48V16l32 32V16' stroke='%232563eb' stroke-width='8' fill='none' stroke-linejoin='miter'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --paper:#f5f4f0;      /* fondo tipo papel del logo */
+      --white:#ffffff;
+      --navy:#0b1a36;       /* azul marino de "INFRA" */
+      --navy2:#13284f;
+      --blue:#1f5fd6;       /* azul de "NEX" */
+      --blue-soft:rgba(31,95,214,.08);
+      --line:#e2e0d9;
+      --text:#0b1a36;
+      --muted:#5a6477;
+      --radius:14px; --max:1180px;
+      --logo:'Michroma',sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img,svg{display:block}
+    .container{width:min(var(--max),100% - 40px);margin-inline:auto}
+    section{padding:100px 0;scroll-margin-top:72px}
+    h1,h2,h3{line-height:1.15;letter-spacing:-.01em;font-weight:700}
+    h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:16px}
+    h2 .b,h1 .b{color:var(--blue)}
+    .lead{color:var(--muted);font-size:1.05rem;max-width:640px}
+    .center{text-align:center}.center .lead{margin-inline:auto}
+
+    /* Etiqueta estilo "— NETWORKS | INFRASTRUCTURE SECURITY —" */
+    .eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin-bottom:16px}
+    .eyebrow::before,.eyebrow::after{content:"";width:28px;height:2px;background:var(--blue)}
+    .eyebrow.left::after{display:none}
+    .tagline{font-size:.82rem;font-weight:500;letter-spacing:.42em;text-transform:uppercase;color:var(--navy)}
+
+    /* Botones (esquinas rectas, como el logo) */
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:6px;font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;transition:transform .15s,background .15s,box-shadow .15s,color .15s;border:2px solid transparent;cursor:pointer;font-family:inherit}
+    .btn-primary{background:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(31,95,214,.25)}
+    .btn-primary:hover{background:#174fb8;transform:translateY(-2px)}
+    .btn-ghost{border-color:var(--navy);color:var(--navy);background:transparent}
+    .btn-ghost:hover{background:var(--navy);color:#fff}
+    .btn-light{background:#fff;color:var(--navy)}
+    .btn-light:hover{transform:translateY(-2px)}
+
+    /* Logo en texto (Michroma imita la tipografía del logo) */
+    .logo{font-family:var(--logo);font-size:1.35rem;letter-spacing:.14em;color:var(--navy);line-height:1;white-space:nowrap}
+    .logo span{color:var(--blue)}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+    .nav-links{display:flex;gap:30px;list-style:none;font-size:.88rem;font-weight:600;color:var(--muted)}
+    .nav-links a{position:relative;padding:4px 0}
+    .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--blue);transition:width .2s}
+    .nav-links a:hover{color:var(--navy)}
+    .nav-links a:hover::after{width:100%}
+    .nav .btn{padding:11px 18px;font-size:.78rem}
+    .menu-btn{display:none;background:none;border:0;color:var(--navy);cursor:pointer}
+
+    /* Hero */
+    .hero{padding:100px 0 90px;position:relative;overflow:hidden}
+    .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(31,95,214,.10),transparent 65%);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative;z-index:1}
+    .hero-text{border-left:2px solid var(--navy);padding-left:32px}
+    .hero-brand{font-family:var(--logo);font-size:clamp(2.6rem,6.4vw,4.6rem);letter-spacing:.12em;line-height:1;margin-bottom:22px;color:var(--navy)}
+    .hero-brand span{color:var(--blue)}
+    .hero-sub{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-weight:700;font-size:clamp(.82rem,1.5vw,1rem);letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
+    .hero-sub .bar{width:2px;height:20px;background:var(--navy)}
+    .hero-sub::before{content:"";width:30px;height:2px;background:var(--blue)}
+    .hero .tagline{margin-bottom:30px}
+    .hero h1{font-size:clamp(1.4rem,2.6vw,1.85rem);font-weight:600;color:var(--navy);margin-bottom:14px}
+    .hero .lead{margin-bottom:32px}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;font-size:.82rem;font-weight:600;color:var(--navy);background:#fff}
+    .chip svg{color:var(--blue)}
+    .hero-art{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 30px 60px rgba(11,26,54,.10)}
+    .hero-art svg{width:100%;height:auto}
+    .pulse{animation:pulse 2.4s ease-in-out infinite}
+    .pulse.d2{animation-delay:.8s}.pulse.d3{animation-delay:1.6s}
+    @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+    .flow{stroke-dasharray:6 8;animation:flow 1.6s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-28}}
+
+    /* Servicios */
+    .services{background:#fff;border-block:1px solid var(--line)}
+    .head{margin-bottom:56px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:transform .2s,box-shadow .2s,border-color .2s;overflow:hidden}
+    .card::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--blue);transition:width .3s}
+    .card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(11,26,54,.08);border-color:transparent;background:#fff}
+    .card:hover::before{width:100%}
+    .icon{width:54px;height:54px;border-radius:10px;display:grid;place-items:center;background:var(--navy);color:#fff;margin-bottom:22px}
+    .card h3{font-size:1.15rem;margin-bottom:10px;text-transform:uppercase;letter-spacing:.03em}
+    .card p{color:var(--muted);font-size:.94rem;margin-bottom:16px}
+    .list{list-style:none;display:grid;gap:8px;font-size:.9rem;font-weight:500}
+    .list li{display:flex;gap:10px;align-items:flex-start}
+    .list li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:4px;background:var(--blue-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f5fd6' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+
+    /* Por qué */
+    .why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .feature{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+    .feature h4{font-size:1rem;margin:14px 0 6px}
+    .feature p{color:var(--muted);font-size:.88rem}
+    .feature .icon{width:44px;height:44px;margin:0;background:var(--blue-soft);color:var(--blue)}
+
+    /* Proceso (banda azul marino) */
+    .process{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+    .process::after{content:"";position:absolute;inset:auto -100px -160px auto;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(31,95,214,.35),transparent 65%)}
+    .process .eyebrow{color:#fff}
+    .process .lead{color:#b8c3d9}
+    .steps{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+    .step{padding:30px;border-radius:var(--radius);background:var(--navy2);border:1px solid rgba(255,255,255,.08)}
+    .step::before{counter-increment:step;content:"0" counter(step);font-family:var(--logo);font-size:1.8rem;color:#4f8bff;display:block;margin-bottom:14px}
+    .step h3{font-size:1.05rem;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+    .step p{color:#b8c3d9;font-size:.9rem}
+
+    /* Paquetes */
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+    .plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:34px}
+    .plan.featured{border:2px solid var(--blue);box-shadow:0 24px 50px rgba(31,95,214,.15)}
+    .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:4px;white-space:nowrap}
+    .plan h3{font-size:1.15rem;text-transform:uppercase;letter-spacing:.08em}
+    .plan .for{color:var(--muted);font-size:.88rem;margin:6px 0 18px}
+    .price{font-size:2.2rem;font-weight:800;color:var(--navy)}
+    .price small{font-size:.82rem;color:var(--muted);font-weight:600}
+    .plan .list{margin:22px 0 28px;flex:1}
+    .plan .btn{justify-content:center}
+    .note{color:var(--muted);font-size:.84rem;margin-top:22px;text-align:center}
+    .banner{margin-top:44px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:34px 38px;border-radius:16px;background:var(--navy);color:#fff;border-left:6px solid var(--blue)}
+    .banner h3{font-size:1.3rem;margin-bottom:4px}
+    .banner p{color:#b8c3d9}
+
+    /* Sectores */
+    .sectors{background:#fff;border-block:1px solid var(--line)}
+    .sector-list{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}
+    .sector{padding:12px 22px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-weight:600;font-size:.92rem}
+
+    /* FAQ */
+    .faq{max-width:800px;margin:0 auto;display:grid;gap:12px}
+    details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px}
+    details[open]{border-left:4px solid var(--blue)}
+    summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";color:var(--blue);font-size:1.4rem;line-height:1}
+    details[open] summary::after{content:"−"}
+    details p{color:var(--muted);margin-top:12px;font-size:.94rem}
+
+    /* Contacto */
+    .contact{background:#fff;border-top:1px solid var(--line)}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px}
+    .info{display:grid;gap:14px;margin-top:28px}
+    .info-item{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-weight:600}
+    a.info-item:hover{border-color:var(--blue)}
+    .info-item .icon{width:46px;height:46px;margin:0;flex:none}
+    .info-item small{display:block;color:var(--muted);font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+    form{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:34px;display:grid;gap:16px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    label{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);display:grid;gap:7px}
+    input,select,textarea{width:100%;padding:13px 14px;border-radius:8px;border:1px solid #d6d3ca;background:#fff;color:var(--text);font:inherit;font-size:.95rem;text-transform:none;letter-spacing:0;font-weight:500}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,95,214,.15)}
+    textarea{min-height:120px;resize:vertical}
+    .form-msg{font-size:.9rem;font-weight:600;min-height:1.2em}
+    .form-msg.ok{color:#15803d}.form-msg.err{color:#b91c1c}
+
+    /* Footer */
+    footer{background:var(--navy);color:#fff;padding:56px 0 34px}
+    .foot{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:flex-start}
+    footer .logo{color:#fff;font-size:1.5rem}
+    footer .logo span{color:#4f8bff}
+    .foot-brand .tagline{color:#b8c3d9;font-size:.7rem;margin-top:12px;letter-spacing:.38em}
+    .foot nav{display:flex;flex-wrap:wrap;gap:22px}
+    .foot nav a{color:#b8c3d9;font-size:.88rem;font-weight:600}
+    .foot nav a:hover{color:#fff}
+    .copy{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);color:#8796b3;font-size:.82rem}
+
+    /* WhatsApp flotante */
+    .wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.2);transition:transform .15s}
+    .wa:hover{transform:scale(1.08)}
+
+    /* Responsive */
+    @media (max-width:960px){
+      .hero-grid,.why-grid,.contact-grid{grid-template-columns:1fr}
+      .hero-art{max-width:540px}
+      .grid-3,.plans,.steps{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:760px){
+      section{padding:72px 0}
+      .hero{padding:64px 0}
+      .hero-text{padding-left:20px}
+      .hero .tagline{letter-spacing:.28em}
+      .hero-sub{flex-wrap:nowrap;gap:8px;font-size:.68rem;letter-spacing:.02em;white-space:nowrap}
+      .hero-sub::before{display:none}
+      .hero-sub .bar{height:14px}
+      .nav-links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px 16px}
+      .nav-links.open{display:flex}
+      .nav-links a{display:block;padding:12px 0;font-size:1rem}
+      .menu-btn{display:block}
+      .nav .btn{display:none}
+      .grid-3,.plans,.steps,.features,.row{grid-template-columns:1fr}
+      .plan.featured{margin-top:10px}
+      form{padding:22px}
+    }
+  </style>
 </head>
 <body>
-  <!-- Secciones: Inicio, Servicios, Galería, Ubicación, Contacto -->
 
-  <p>Hola mundo</p>
+<!-- ========== ENCABEZADO ========== -->
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="logo" aria-label="Infranex inicio">INFRA<span>NEX</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proceso">Cómo trabajamos</a></li>
+      <li><a href="#paquetes">Paquetes web</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#contacto" class="btn btn-primary">Cotiza gratis</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ========== HERO ========== -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <div class="hero-brand">INFRA<span>NEX</span></div>
+      <div class="hero-sub">Networks <span class="bar"></span> Infrastructure Security</div>
+      <p class="tagline">Conectando tu mundo</p>
+      <h1>Tecnología que <span class="b">sostiene tu negocio</span></h1>
+      <p class="lead">Somos tu equipo de TI. Diseñamos, instalamos, protegemos y mantenemos la infraestructura de tu empresa y creamos tu presencia en internet, todo con un solo proveedor.</p>
+      <div class="hero-cta">
+        <a href="#contacto" class="btn btn-primary">Diagnóstico gratuito
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Diagnóstico sin costo</span>
+        <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Remoto y en sitio</span>
+        <span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>Planes mensuales</span>
+      </div>
+    </div>
+
+    <!-- Ilustración de red -->
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 340" fill="none" font-family="Montserrat,sans-serif">
+        <g stroke="#1f5fd6" stroke-width="2">
+          <path class="flow" d="M210 72 V150"/>
+          <path class="flow" d="M210 194 L90 260"/>
+          <path class="flow" d="M210 194 V260"/>
+          <path class="flow" d="M210 194 L330 260"/>
+        </g>
+        <!-- Internet -->
+        <rect x="150" y="28" width="120" height="44" rx="6" fill="#fff" stroke="#0b1a36" stroke-width="2"/>
+        <text x="210" y="56" text-anchor="middle" fill="#0b1a36" font-size="13" font-weight="700" letter-spacing="1.5">INTERNET</text>
+        <!-- Firewall -->
+        <rect x="134" y="150" width="152" height="44" rx="6" fill="#0b1a36"/>
+        <text x="210" y="177" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" letter-spacing="1.2">FIREWALL · ROUTER</text>
+        <!-- Nodos -->
+        <g font-size="11" fill="#5a6477" text-anchor="middle">
+          <rect x="40" y="260" width="100" height="54" rx="6" fill="#f5f4f0" stroke="#e2e0d9"/>
+          <circle class="pulse" cx="56" cy="278" r="5" fill="#1f5fd6"/>
+          <text x="96" y="282" fill="#0b1a36" font-weight="700" font-size="12">Oficina</text>
+          <text x="90" y="302">PCs · Impresoras</text>
+
+          <rect x="160" y="260" width="100" height="54" rx="6" fill="#f5f4f0" stroke="#e2e0d9"/>
+          <circle class="pulse d2" cx="176" cy="278" r="5" fill="#1f5fd6"/>
+          <text x="216" y="282" fill="#0b1a36" font-weight="700" font-size="12">WiFi</text>
+          <text x="210" y="302">Empresarial</text>
+
+          <rect x="280" y="260" width="100" height="54" rx="6" fill="#f5f4f0" stroke="#e2e0d9"/>
+          <circle class="pulse d3" cx="296" cy="278" r="5" fill="#1f5fd6"/>
+          <text x="336" y="282" fill="#0b1a36" font-weight="700" font-size="12">Cámaras</text>
+          <text x="330" y="302">CCTV · NVR</text>
+        </g>
+        <!-- Escudo -->
+        <g transform="translate(330 118)">
+          <path d="M28 4l22 8v16c0 14-10 24-22 28C16 52 6 42 6 28V12z" fill="#1f5fd6"/>
+          <path d="M19 29l6 6 12-12" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <!-- Web -->
+        <g transform="translate(24 108)">
+          <rect width="76" height="58" rx="6" fill="#fff" stroke="#0b1a36" stroke-width="2"/>
+          <path d="M0 14h76" stroke="#0b1a36" stroke-width="2"/>
+          <circle cx="9" cy="7" r="2.5" fill="#1f5fd6"/><circle cx="17" cy="7" r="2.5" fill="#0b1a36"/>
+          <rect x="10" y="24" width="40" height="6" rx="2" fill="#1f5fd6"/>
+          <rect x="10" y="36" width="56" height="5" rx="2" fill="#e2e0d9"/>
+          <rect x="10" y="46" width="30" height="5" rx="2" fill="#e2e0d9"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICIOS ========== -->
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="head center">
+      <span class="eyebrow">Servicios</span>
+      <h2>Todo lo que tu empresa necesita en <span class="b">tecnología</span></h2>
+      <p class="lead">Desde el cable de red hasta tu página web. Te acompañamos en cada etapa para que tu operación no se detenga.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+        <h3>Asesoría tecnológica</h3>
+        <p>Te ayudamos a tomar las mejores decisiones de tecnología según tu presupuesto.</p>
+        <ul class="list">
+          <li>Diagnóstico de tu infraestructura actual</li>
+          <li>Plan de crecimiento tecnológico</li>
+          <li>Selección de equipos y proveedores</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></div>
+        <h3>Soporte técnico</h3>
+        <p>Resolvemos los problemas del día a día para que tu equipo siga trabajando.</p>
+        <ul class="list">
+          <li>Atención remota y en sitio</li>
+          <li>Computadoras, impresoras y periféricos</li>
+          <li>Cuentas, correo y software</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></div>
+        <h3>Infraestructura y redes</h3>
+        <p>Diseñamos e instalamos redes confiables, rápidas y ordenadas.</p>
+        <ul class="list">
+          <li>Cableado estructurado y racks</li>
+          <li>WiFi empresarial y redes de invitados</li>
+          <li>Servidores, NAS y cámaras CCTV</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Ciberseguridad</h3>
+        <p>Protegemos la información de tu negocio contra virus, robos y pérdidas.</p>
+        <ul class="list">
+          <li>Firewall, antivirus y control de accesos</li>
+          <li>Respaldos automáticos y recuperación</li>
+          <li>Contraseñas seguras, 2FA y capacitación</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h3>Mantenimiento</h3>
+        <p>Prevenimos fallas antes de que te cuesten tiempo y dinero.</p>
+        <ul class="list">
+          <li>Mantenimiento preventivo y correctivo</li>
+          <li>Actualizaciones y optimización</li>
+          <li>Pólizas mensuales a tu medida</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/><path d="M8 14l-2 2 2 2M16 14l2 2-2 2"/></svg></div>
+        <h3>Sitios web</h3>
+        <p>Tu negocio visible en internet, rápido y profesional desde el celular.</p>
+        <ul class="list">
+          <li>Páginas web y landing pages</li>
+          <li>Dominio, correo y Google Maps</li>
+          <li>Botón de WhatsApp y formularios</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== POR QUÉ ========== -->
+<section id="por-que">
+  <div class="container why-grid">
+    <div>
+      <span class="eyebrow left">¿Por qué Infranex?</span>
+      <h2>Un solo equipo para <span class="b">toda tu tecnología</span></h2>
+      <p class="lead">Dejas de buscar a un técnico para la red, otro para las computadoras y otro para la página web. Nosotros conocemos tu infraestructura completa y respondemos por ella.</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h4>Respuesta rápida</h4>
+        <p>Atención remota inmediata y visitas programadas cuando se necesita.</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div>
+        <h4>Precios claros</h4>
+        <p>Cotizaciones por escrito, sin cargos ocultos ni sorpresas.</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h4>Todo es tuyo</h4>
+        <p>Dominios, cuentas y contraseñas quedan a nombre de tu empresa.</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h4>Documentación</h4>
+        <p>Te entregamos el mapa de tu red, accesos y bitácora de cada servicio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROCESO ========== -->
+<section class="process" id="proceso">
+  <div class="container">
+    <div class="head center">
+      <span class="eyebrow">Cómo trabajamos</span>
+      <h2>Un proceso simple, de principio a fin</h2>
+      <p class="lead">Claridad en cada paso: sabes qué hacemos, cuánto cuesta y cuándo queda listo.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Diagnóstico</h3><p>Revisamos tu situación actual y escuchamos lo que necesitas. Sin costo.</p></div>
+      <div class="step"><h3>Propuesta</h3><p>Te enviamos una cotización clara con tiempos, alcance y precio.</p></div>
+      <div class="step"><h3>Implementación</h3><p>Instalamos, configuramos o desarrollamos con el menor impacto en tu operación.</p></div>
+      <div class="step"><h3>Soporte continuo</h3><p>Damos seguimiento, mantenimiento y soporte para que todo siga funcionando.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PAQUETES WEB ========== -->
+<section id="paquetes">
+  <div class="container">
+    <div class="head center">
+      <span class="eyebrow">Paquetes de sitios web</span>
+      <h2>Tu negocio en internet, <span class="b">a tu medida</span></h2>
+      <p class="lead">Todos incluyen diseño adaptado a celular y certificado de seguridad (https).</p>
+    </div>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>Básico</h3>
+        <p class="for">Para negocios que inician</p>
+        <div class="price">$2,500 <small>MXN desde</small></div>
+        <ul class="list">
+          <li>Página de una sección (landing)</li>
+          <li>Botón de WhatsApp y mapa</li>
+          <li>Formulario de contacto</li>
+          <li>Configuración de dominio</li>
+          <li>Hosting sin costo mensual</li>
+        </ul>
+        <a href="#contacto" class="btn btn-ghost" data-plan="Sitio web – Básico">Quiero este</a>
+      </div>
+
+      <div class="plan featured">
+        <span class="badge">Más elegido</span>
+        <h3>Profesional</h3>
+        <p class="for">Para negocios en crecimiento</p>
+        <div class="price">$6,000 <small>MXN desde</small></div>
+        <ul class="list">
+          <li>Diseño a la medida de tu marca</li>
+          <li>Hasta 5 secciones</li>
+          <li>Correo con tu dominio</li>
+          <li>SEO básico y Google Business</li>
+          <li>Estadísticas de visitas</li>
+        </ul>
+        <a href="#contacto" class="btn btn-primary" data-plan="Sitio web – Profesional">Quiero este</a>
+      </div>
+
+      <div class="plan">
+        <h3>Premium</h3>
+        <p class="for">Para empresas que buscan más</p>
+        <div class="price">$15,000 <small>MXN desde</small></div>
+        <ul class="list">
+          <li>Sitio de varias páginas o tienda</li>
+          <li>Panel para editar tu contenido</li>
+          <li>Blog, reservas o catálogo</li>
+          <li>Redacción de textos</li>
+          <li>Capacitación y soporte</li>
+        </ul>
+        <a href="#contacto" class="btn btn-ghost" data-plan="Sitio web – Premium">Quiero este</a>
+      </div>
+    </div>
+    <p class="note">Precios de referencia. El dominio se paga aparte (desde ~$300 MXN al año) y queda a nombre de tu empresa.</p>
+
+    <div class="banner">
+      <div>
+        <h3>¿Necesitas soporte TI mensual para tu empresa?</h3>
+        <p>Pólizas de soporte, mantenimiento y ciberseguridad a la medida de tu número de equipos.</p>
+      </div>
+      <a href="#contacto" class="btn btn-light" data-plan="Póliza de soporte mensual">Cotizar póliza</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTORES ========== -->
+<section class="sectors">
+  <div class="container center">
+    <span class="eyebrow">A quién ayudamos</span>
+    <h2>Pequeñas y medianas empresas de todos los giros</h2>
+    <div class="sector-list">
+      <span class="sector">Consultorios y clínicas</span>
+      <span class="sector">Restaurantes</span>
+      <span class="sector">Despachos</span>
+      <span class="sector">Comercios</span>
+      <span class="sector">Escuelas</span>
+      <span class="sector">Talleres</span>
+      <span class="sector">Oficinas</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section id="faq">
+  <div class="container">
+    <div class="head center">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Resolvemos tus dudas</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>¿El diagnóstico realmente no tiene costo?</summary>
+        <p>Sí. Revisamos tu situación y te damos recomendaciones sin compromiso. Solo pagas si decides contratar algún servicio.</p>
+      </details>
+      <details>
+        <summary>¿Atienden de forma remota o en sitio?</summary>
+        <p>Ambas. Muchos problemas los resolvemos en minutos de forma remota; para instalaciones, redes y mantenimiento físico vamos a tus instalaciones.</p>
+      </details>
+      <details>
+        <summary>¿El dominio y la página web serán míos?</summary>
+        <p>Sí. Todo se registra a nombre de tu empresa. Nosotros lo administramos, pero tú siempre eres el dueño.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tarda en estar lista mi página web?</summary>
+        <p>Una página básica puede estar lista en pocos días una vez que contamos con tu logo, textos y fotografías.</p>
+      </details>
+      <details>
+        <summary>¿Qué incluye una póliza de soporte mensual?</summary>
+        <p>Horas de soporte, mantenimiento preventivo, revisión de respaldos y seguridad, y atención prioritaria. Se ajusta al número de equipos y necesidades de tu empresa.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACTO ========== -->
+<section class="contact" id="contacto">
+  <div class="container contact-grid">
+    <div>
+      <span class="eyebrow left">Contacto</span>
+      <h2>Hablemos de <span class="b">tu proyecto</span></h2>
+      <p class="lead">Cuéntanos qué necesitas y te respondemos con una propuesta. También puedes escribirnos directo por WhatsApp.</p>
+      <div class="info">
+        <!-- CAMBIA el número: 52 + 10 dígitos, sin espacios -->
+        <a class="info-item" href="https://wa.me/52XXXXXXXXXX?text=Hola%20Infranex%2C%20me%20interesa%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener">
+          <span class="icon" style="background:#25d366"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span>
+          <span><small>WhatsApp</small>Escríbenos ahora</span>
+        </a>
+        <!-- CAMBIA el correo -->
+        <a class="info-item" href="mailto:contacto@infranex.com.mx">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>
+          <span><small>Correo</small>contacto@infranex.com.mx</span>
+        </a>
+        <!-- CAMBIA la zona de servicio -->
+        <div class="info-item">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span><small>Zona de servicio</small>Jalisco, México · Remoto a todo el país</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulario: obtén tu access_key gratis en https://web3forms.com -->
+    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="TU_ACCESS_KEY_DE_WEB3FORMS">
+      <input type="hidden" name="subject" value="Nueva solicitud desde infranex.com.mx">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="row">
+        <label>Nombre*<input type="text" name="nombre" required autocomplete="name"></label>
+        <label>Empresa<input type="text" name="empresa" autocomplete="organization"></label>
+      </div>
+      <div class="row">
+        <label>Teléfono / WhatsApp*<input type="tel" name="telefono" required autocomplete="tel"></label>
+        <label>Correo*<input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <label>Servicio de interés
+        <select name="servicio" id="servicio">
+          <option>Asesoría tecnológica</option>
+          <option>Soporte técnico</option>
+          <option>Infraestructura y redes</option>
+          <option>Ciberseguridad</option>
+          <option>Mantenimiento</option>
+          <option>Sitio web – Básico</option>
+          <option>Sitio web – Profesional</option>
+          <option>Sitio web – Premium</option>
+          <option>Póliza de soporte mensual</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label>¿En qué te podemos ayudar?*<textarea name="mensaje" required></textarea></label>
+      <button type="submit" class="btn btn-primary" style="justify-content:center">Enviar solicitud</button>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ========== PIE ========== -->
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div class="foot-brand">
+        <a href="#inicio" class="logo">INFRA<span>NEX</span></a>
+        <p class="tagline">Conectando tu mundo</p>
+      </div>
+      <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#paquetes">Paquetes web</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+    <p class="copy">© <span id="year"></span> Infranex · Networks | Infrastructure Security</p>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante (CAMBIA el número) -->
+<a class="wa" href="https://wa.me/52XXXXXXXXXX?text=Hola%20Infranex%2C%20me%20interesa%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+</a>
+
+<script>
+  // Año automático
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Menú en celular
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Botones de paquetes: preseleccionan el servicio en el formulario
+  document.querySelectorAll('[data-plan]').forEach(btn => {
+    btn.addEventListener('click', () => { document.getElementById('servicio').value = btn.dataset.plan; });
+  });
+
+  // Envío del formulario sin salir de la página (Web3Forms)
+  const form = document.getElementById('contactForm');
+  const msg = document.getElementById('formMsg');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.access_key.value.startsWith('TU_')) {
+      msg.className = 'form-msg err';
+      msg.textContent = 'Formulario en configuración. Escríbenos por WhatsApp mientras tanto.';
+      return;
+    }
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'Enviando...';
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
+      const data = await res.json();
+      if (data.success) {
+        msg.className = 'form-msg ok';
+        msg.textContent = '¡Gracias! Recibimos tu solicitud y te contactaremos pronto.';
+        form.reset();
+      } else { throw new Error(data.message); }
+    } catch (err) {
+      msg.className = 'form-msg err';
+      msg.textContent = 'No se pudo enviar. Intenta de nuevo o escríbenos por WhatsApp.';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Enviar solicitud';
+    }
+  });
+</script>
 </body>
 </html>
